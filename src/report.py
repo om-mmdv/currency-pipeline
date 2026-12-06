@@ -29,8 +29,8 @@ def build_report() -> str:
 
 
 def send(text: str) -> None:
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
+    token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+    chat_id = os.environ["TELEGRAM_CHAT_ID"].strip()
     response = requests.post(
         f"https://api.telegram.org/bot{token}/sendMessage",
         data={"chat_id": chat_id, "text": text},
@@ -45,4 +45,5 @@ if __name__ == "__main__":
     print(report)
     send(report)
     print("Sent to Telegram")
+
 
