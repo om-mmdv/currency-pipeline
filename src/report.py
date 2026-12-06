@@ -36,7 +36,8 @@ def send(text: str) -> None:
         data={"chat_id": chat_id, "text": text},
         timeout=30,
     )
-    response.raise_for_status()
+    if not response.ok:
+        raise SystemExit(f"Telegram error {response.status_code}: {response.text}")
 
 
 if __name__ == "__main__":
@@ -44,3 +45,4 @@ if __name__ == "__main__":
     print(report)
     send(report)
     print("Sent to Telegram")
+
