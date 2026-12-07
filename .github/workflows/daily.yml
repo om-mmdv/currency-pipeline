@@ -3,7 +3,7 @@
 on:
   schedule:
     - cron: "0 5 * * 1-5"   # 05:00 UTC = 09:00 in Baku, Monday to Friday
-  workflow_dispatch:
+  workflow_dispatch:        # lets you also run it by hand from the Actions tab
 
 jobs:
   report:
@@ -18,17 +18,5 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Inspect secrets (no values are printed)
-        run: |
-          python - <<'PY'
-          import os
-          t = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-          c = os.environ.get("TELEGRAM_CHAT_ID", "")
-          print("token length:", len(t))
-          print("token has ':' :", ":" in t)
-          print("token has '=' :", "=" in t)
-          print("token has quotes or spaces:", any(ch in t for ch in "\"' \n\r"))
-          print("chat id length:", len(c), "| digits only:", c.strip().isdigit())
-          PY
       - run: python src/pipeline.py
       - run: python src/report.py
